@@ -86,7 +86,8 @@ $ audit2allow -a
 ```Shell
 $ grep vmblock_t /var/log/audit/audit.log | audit2allow -M httpd_vboxsf
 ```
-We now get a Type Enforcement file, `httpd_vboxsf.te`, and a policy package file, `httpd_vboxsf.pp`.
+A Type Enforcement file, `httpd_vboxsf.te`, and a policy package file, `httpd_vboxsf.pp`, have now been generated in the current working directory.
+
 * Finally, we're installing the new policy module:
 ```Shell
 semodule -i httpd_vboxsf.pp
