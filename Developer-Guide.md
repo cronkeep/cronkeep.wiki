@@ -1,6 +1,37 @@
-# Developer Guide
-
 ## Allowing access to Vagrant-mounted dir under an _enforcing_ SELinux
+
+### Why?
+
+Apache returns a "403 Forbidden" when trying to read a folder with the `vmblock_t` context, which is the default for a vboxsf-type mounts (the default mount type used by Vagrant with the VirtualBox provider). It appears that it isn't possible to change the SELinux context, either by:
+* passing he `context` mount parameter to Vagrant's in the `mount_options` parameter to the Vagrant `synced_folder` directive, like this:
+```Ruby
+centos.vm.synced_folder "./", "/var/www/cronkeep", create: true, group: "root", owner: "root",
+      mount_options: ["context='system_u:object_r:httpd_sys_content_t'"]
+```
+The result:
+```
+Failed to mount folders in Linux guest. This is usually because
+the "vboxsf" file system is not available. Please verify that
+the guest additions are properly installed in the guest and
+can work properly. The command attempted was:
+
+mount -t vboxsf -o uid=`id -u root`,gid=`getent group root | cut -d: -f3`,context='system_u:object_r:httpd_sys_content_t' var_www_cronkeep /var/www/cronkeep
+mount -t vboxsf -o uid=`id -u root`,gid=`id -g root`,context='system_u:object_r:httpd_sys_content_t' var_www_cronkeep /var/www/cronkeep
+
+The error output from the last command was:
+
+unknown mount option `context="system_u:object_r:httpd_sys_content_t"'
+valid options:
+```
+* later on, by trying to mount existing `vagrant` device (which points to the directory we're interested in) to `/var/www/cronkeep` with the `context` option;
+
+* or by trying to label `/var/www/cronkeep` directly with the right SELinux security context, via:
+```Shell
+$ chcon -R -t httpd_sys_content_t /var/www/cronkeep
+```
+This would print a "Operation not supported" error for every attempted file in the target folder.
+
+So if we're not able to change the SELinux context from `vmblock_t` to one that Apache is allowed access to (e.g. `httpd_sys_content_t`), we have to adapt and change what Apache is allowed access to, in this case the `vmblock_t` security context.
 
 ### Prerequisites
 
