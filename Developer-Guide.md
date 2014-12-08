@@ -40,7 +40,6 @@ If we're not able to change the SELinux context of our mounted directory from `v
 * Make sure we're running in _enforcing_ mode:
 
 ```Shell
-$ setenforce 1
 $ sestatus
 SELinux status:                 enabled
 SELinuxfs mount:                /selinux
@@ -70,7 +69,7 @@ $ yum -y install policycoreutils-python
 
 ### Allow Apache access to vmblock_t through a custom policy module
 
-This tutorial is based on Red Hat's manual on [audit2allow](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security-Enhanced_Linux/sect-Security-Enhanced_Linux-Fixing_Problems-Allowing_Access_audit2allow.html)
+This tutorial is based on Red Hat's manual on [audit2allow](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security-Enhanced_Linux/sect-Security-Enhanced_Linux-Fixing_Problems-Allowing_Access_audit2allow.html).
 
 * Access http://cronkeep.centos so denied calls would get logged to `/var/log/audit/audit.log`
 * Now let's see the contents of the log in a human-readable format:
