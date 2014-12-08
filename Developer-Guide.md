@@ -1,4 +1,4 @@
-## Allowing access to a Vagrant-mounted folder under an _enforcing_ SELinux
+## Allowing Apache access to Vagrant-mounted folder under an _enforcing_ SELinux
 
 ### Why?
 
