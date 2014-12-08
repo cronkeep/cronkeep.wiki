@@ -3,7 +3,7 @@
 ### Why?
 
 Apache returns a "403 Forbidden" when trying to read a folder with the `vmblock_t` context, which is the default for a vboxsf-type mounts (the default mount type used by Vagrant with the VirtualBox provider). It appears that it isn't possible to change the SELinux context, either by:
-* passing he `context` mount parameter to Vagrant's in the `mount_options` parameter to the Vagrant `synced_folder` directive, like this:
+* Passing he `context` mount parameter to Vagrant's in the `mount_options` parameter to the Vagrant `synced_folder` directive, like this:
 ```Ruby
 centos.vm.synced_folder "./", "/var/www/cronkeep", create: true, group: "root", owner: "root",
       mount_options: ["context='system_u:object_r:httpd_sys_content_t'"]
@@ -23,9 +23,9 @@ The error output from the last command was:
 unknown mount option `context="system_u:object_r:httpd_sys_content_t"'
 valid options:
 ```
-* later on, by trying to mount existing `vagrant` device (which points to the directory we're interested in) to `/var/www/cronkeep` with the `context` option;
+* Later on, by trying to mount existing `vagrant` device (which points to the directory we're interested in) to `/var/www/cronkeep` with the `context` option;
 
-* or by trying to label `/var/www/cronkeep` directly with the right SELinux security context, via:
+* Or by trying to label `/var/www/cronkeep` directly with the right SELinux security context, via:
 ```Shell
 $ chcon -R -t httpd_sys_content_t /var/www/cronkeep
 ```
