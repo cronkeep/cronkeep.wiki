@@ -1,4 +1,4 @@
-## Allowing access to Vagrant-mounted dir under an _enforcing_ SELinux
+## Allowing access to a Vagrant-mounted folder under an _enforcing_ SELinux
 
 ### Why?
 
@@ -51,16 +51,19 @@ Policy from config file:        targeted
 * Check the current SELinux context assigned to `/var/www/cronkeep`:
 
 ```Shell
-$ ls -alZ /var/www
+$ ls -alZ
 drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 .
 drwxr-xr-x. root root system_u:object_r:var_t:s0       ..
 drwxr-xr-x. root root system_u:object_r:httpd_sys_script_exec_t:s0 cgi-bin
 drwxr-xr-x. root root system_u:object_r:vmblock_t:s0   cronkeep
 drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 error
 drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 html
--rw-r--r--. root root unconfined_u:object_r:httpd_sys_content_t:s0 httpd_vboxsf.pp
--rw-r--r--. root root unconfined_u:object_r:httpd_sys_content_t:s0 httpd_vboxsf.te
 drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 icons
+```
+
+* Install SELinux utilities
+```Shell
+$ yum -y install policycoreutils-python
 ```
 
 ### Allow Apache access to vmblock_t through a custom policy module
