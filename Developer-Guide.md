@@ -33,7 +33,7 @@ This would print a "Operation not supported" error for every attempted file in t
 
 ### The plan
 
-If we're not able to change the SELinux context from `vmblock_t` to one that Apache is allowed access to (e.g. `httpd_sys_content_t`), we have to adapt and change what Apache is allowed access to, in this case the `vmblock_t` security context.
+If we're not able to change the SELinux context of our mounted directory from `vmblock_t` to one that Apache is allowed access to (e.g. `httpd_sys_content_t`), we have to adapt and change what Apache is allowed access to, in this case the `vmblock_t` security context.
 
 ### Prerequisites
 
