@@ -62,7 +62,7 @@ drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 html
 drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 icons
 ```
 
-* Install SELinux utilities
+* Install SELinux utilities:
 ```Shell
 $ yum -y install policycoreutils-python
 ```
