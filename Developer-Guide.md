@@ -2,7 +2,9 @@
 
 ### Why?
 
-Apache returns a "403 Forbidden" when trying to read a folder with the `vmblock_t` context, which is the default for a vboxsf-type mounts (the default mount type used by Vagrant with the VirtualBox provider). It appears that it isn't possible to change the SELinux context, either by:
+Apache returns a "403 Forbidden" when trying to read a folder with the `vmblock_t` context, which is the default for vboxsf-type mounts (the default mount type used by Vagrant with the VirtualBox provider). Information that follows was tested on a Vagrant-managed CentOS 6.5 virtual machine.
+
+It appears that it isn't possible to change the SELinux context, either by:
 * Passing he `context` mount parameter to Vagrant's in the `mount_options` parameter to the Vagrant `synced_folder` directive, like this:
 ```Ruby
 centos.vm.synced_folder "./", "/var/www/cronkeep", create: true, group: "root", owner: "root",
