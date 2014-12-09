@@ -90,5 +90,5 @@ A Type Enforcement file, `httpd_vboxsf.te`, and a policy package file, `httpd_vb
 
 * Finally, we're installing the new policy module:
 ```Shell
-semodule -i httpd_vboxsf.pp
+$ semodule -i httpd_vboxsf.pp
 ```
