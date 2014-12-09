@@ -1,1 +1,1 @@
-Welcome to the cronkeep wiki!
+Welcome to the CronKeep wiki!
