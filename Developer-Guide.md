@@ -49,14 +49,8 @@ Enforcing
 * Check the current SELinux context assigned to `/var/www/cronkeep`:
 
 ```Shell
-$ ls -alZ
-drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 .
-drwxr-xr-x. root root system_u:object_r:var_t:s0       ..
-drwxr-xr-x. root root system_u:object_r:httpd_sys_script_exec_t:s0 cgi-bin
+$ ls -alZ /var/www/ | grep cronkeep
 drwxr-xr-x. root root system_u:object_r:vmblock_t:s0   cronkeep
-drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 error
-drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 html
-drwxr-xr-x. root root system_u:object_r:httpd_sys_content_t:s0 icons
 ```
 
 * Install SELinux utilities:
