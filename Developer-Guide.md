@@ -42,13 +42,8 @@ If we're not able to change the SELinux context of our mounted directory from `v
 * Make sure we're running in _enforcing_ mode:
 
 ```Shell
-$ sestatus
-SELinux status:                 enabled
-SELinuxfs mount:                /selinux
-Current mode:                   enforcing
-Mode from config file:          permissive
-Policy version:                 24
-Policy from config file:        targeted
+$ getenforce
+Enforcing
 ```
 
 * Check the current SELinux context assigned to `/var/www/cronkeep`:
