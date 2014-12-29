@@ -81,3 +81,14 @@ A Type Enforcement file, `httpd_vboxsf.te`, and a policy package file, `httpd_vb
 ```Shell
 $ semodule -i httpd_vboxsf.pp
 ```
+
+## Deployment of demo app
+
+[demo.cronkeep.com](http://demo.cronkeep.com)
+
+```Shell
+$ cd /var/www/cronkeep
+$ git pull
+$ patch -p0 < /var/www/cronkeep/provision/prevent-running-cron-jobs.patch
+$ # todo: patch with GA tracking code
+```
