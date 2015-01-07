@@ -92,3 +92,9 @@ $ git pull
 $ patch -p0 < /var/www/cronkeep/provision/prevent-running-cron-jobs.patch
 $ # todo: patch with GA tracking code
 ```
+
+## Compilation of Sass files for the website
+
+```Shell
+$ sass --watch sass:css --style expanded --unix-newlines --sourcemap=none
+```
