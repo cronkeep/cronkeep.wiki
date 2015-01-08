@@ -88,6 +88,7 @@ $ semodule -i httpd_vboxsf.pp
 
 ```Shell
 $ cd /var/www/cronkeep
+$ git reset --hard
 $ git pull
 $ patch -p0 < /var/www/cronkeep/provision/prevent-running-cron-jobs.patch
 $ # todo: patch with GA tracking code
