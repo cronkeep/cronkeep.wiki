@@ -90,8 +90,8 @@ $ semodule -i httpd_vboxsf.pp
 $ cd /var/www/cronkeep
 $ git reset --hard
 $ git pull
-$ patch -p0 < /var/www/cronkeep/provision/prevent-running-cron-jobs.patch
-$ # todo: patch with GA tracking code
+$ patch -p0 < provision/prevent-running-cron-jobs.patch
+$ patch -p0 < provision/google-analytics-tracking-code.patch
 ```
 
 ## Compilation of Sass files for the website
